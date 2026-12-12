@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+
+<div class="input-box">
+<span>👤</span>
+<input type="text" id="email" placeholder="Username" required>
+</div>
+
+<div class="input-box">
+<span>🔒</span>
+<input type="password" id="password" placeholder="Password" required>
+<span class="eye" onclick="toggle()">👁</span>
+</div>
+
+<button>Login</button>
+
+</form>
+
+<p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+
+</div>
+
+<div class="right">
+WELCOME BACK!
+</div>
+
+</div>
+
+<script>
+
+function login(e){
+    e.preventDefault()
+
+    let data = {
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    }
+
+    fetch("http://127.0.0.1:5000/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            localStorage.setItem("name", data.name)
+            localStorage.setItem("email", data.email)
+            window.location = "detect.html"
+        } else {
+            alert(data.message)
+        }
+    })
+}
+</script>
+
+</body>
+</html>

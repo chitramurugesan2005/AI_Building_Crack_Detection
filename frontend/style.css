@@ -1,0 +1,115 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+min-height:100vh; /* changed */
+display:flex;
+justify-content:center;
+align-items:center;
+background:#07142e;
+}
+
+/* FIXED CONTAINER */
+.container{
+width:90%;              /* responsive width */
+max-width:900px;        /* limit max size */
+min-height:500px;       /* flexible height */
+display:flex;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(0,255,255,0.4);
+}
+
+/* LEFT SIDE FIX */
+.left{
+width:50%;
+background:#0c1f4a;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:flex-start; /* changed */
+padding:30px;               /* reduced padding */
+overflow-y:auto;            /* VERY IMPORTANT */
+}
+
+/* IMAGE FIX */
+#preview{
+max-width:100%;
+max-height:250px;
+height:auto;
+margin-top:10px;
+border-radius:10px;
+display:block;
+}
+
+/* HEADINGS */
+.left h2{
+margin-bottom:20px;
+}
+
+/* INPUT */
+.input-box{
+margin:15px 0;
+}
+
+.input-box input{
+width:100%;
+padding:12px;
+border:none;
+border-bottom:2px solid #1cc7ff;
+background:transparent;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.input-box input::placeholder{
+color:#cfd8dc;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+border-radius:25px;
+background:linear-gradient(90deg,#00d2ff,#3a7bd5);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #00d2ff;
+}
+
+.left p{
+margin-top:15px;
+}
+
+.left a{
+color:#1cc7ff;
+text-decoration:none;
+}
+
+/* RIGHT SIDE */
+.right{
+width:50%;
+background:linear-gradient(135deg,#0c1f4a,#19c6ff);
+clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:28px;
+font-weight:bold;
+text-align:center;
+padding:20px;
+}

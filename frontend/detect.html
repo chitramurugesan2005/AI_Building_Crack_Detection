@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h2 id="welcome"></h2>
+
+<input type="file" id="imageInput">
+
+<br><br>
+
+<button onclick="detect()">Detect Damage</button>
+
+<br><br>
+
+<h3 id="resultMsg" style="margin-top:15px;"></h3>
+<img id="preview">
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<div class="right">
+BROKEN IMAGE DETECTION
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("welcome").innerText =
+"Welcome " + localStorage.getItem("name")
+
+imageInput.onchange=function(event){
+
+let reader=new FileReader()
+
+reader.onload=function(){
+
+preview.src=reader.result
+
+}
+
+reader.readAsDataURL(event.target.files[0])
+
+}
+
+function detect(){
+    let file = document.getElementById("imageInput").files[0]
+    
+    if(!file){
+        alert("Please select an image first!")
+        return
+    }
+
+    let formData = new FormData()
+    formData.append("image", file)
+    formData.append("email", localStorage.getItem("email"))
+
+    document.getElementById("preview").src = ""
+    document.getElementById("resultMsg").innerText = "Analyzing... please wait!"
+
+    fetch("http://127.0.0.1:5000/detect", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => {
+        const contentType = response.headers.get("content-type")
+        if(contentType && contentType.includes("application/json")){
+            return response.json().then(data => {
+                if(data.result === 'no_crack'){
+                    document.getElementById("preview").src = ""
+                    document.getElementById("resultMsg").innerText = "✅ No Cracks Detected!"
+                    document.getElementById("resultMsg").style.color = "lightgreen"
+                }
+            })
+        } else {
+            return response.blob().then(blob => {
+                let url = URL.createObjectURL(blob)
+                document.getElementById("preview").src = url
+                document.getElementById("resultMsg").innerText = "⚠️ Crack Detected!"
+                document.getElementById("resultMsg").style.color = "red"
+            })
+        }
+    })
+    .catch(err => {
+        alert("Error: " + err)
+    })
+}
+
+function logout(){
+
+window.location="login.html"
+
+}
+
+</script>
+
+</body>
+</html>
